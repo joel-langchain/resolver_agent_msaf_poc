@@ -1,0 +1,18 @@
+deepagents
+agent-framework
+langchain
+langchain-core
+langchain-openai
+langchain-anthropic
+pydantic>=2
+python-dotenv
+pytest
+python-certifi-win32; sys_platform == "win32"
+
+# Databricks Model Serving + MLflow tracing (deploy/deploy_databricks.py)
+mlflow[databricks]>=2.16.0
+# Already present in the Databricks Model Serving container (its gunicorn worker is
+# "gevent"), but declared explicitly here so resolver/agent.py's gevent-vs-thread detection in
+# resolve_text_sync works the same way in any other gevent-based host, not just Databricks.
+gevent>=23.9.0
+databricks-sdk>=0.30.0

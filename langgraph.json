@@ -1,0 +1,19 @@
+{
+  "python_version": "3.12",
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./agent.py:make_graph",
+    "agent_dev": "./agent.py:make_dev_graph",
+    "agent_staging": "./agent.py:make_staging_graph",
+    "agent_prod": "./agent.py:make_prod_graph",
+    "chat": "./agent.py:make_chat_graph"
+  },
+  "env": ".env",
+  "checkpointer": {
+    "ttl": {
+      "strategy": "delete",
+      "default_ttl": 10080,
+      "sweep_interval_minutes": 60
+    }
+  }
+}

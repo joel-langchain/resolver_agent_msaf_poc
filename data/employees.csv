@@ -1,0 +1,7 @@
+employee_id,name,email,title,dept_code,manager_id,hire_date,salary
+E100,Alice Johnson,alice.johnson@example.com,VP Engineering,ENG,,2015-03-01,185000
+E101,Bob Smith,bob.smith@example.com,Engineering Manager,ENG,E100,2017-06-15,145000
+E102,Carla Diaz,carla.diaz@example.com,Senior Software Engineer,ENG,E101,2019-09-10,120000
+E103,David Lee,david.lee@example.com,Software Engineer,ENG,E101,2021-01-20,98000
+E104,Elena Petrova,elena.petrova@example.com,Finance Director,FIN,,2014-11-05,175000
+E105,Frank Osei,frank.osei@example.com,Financial Analyst,FIN,E104,2020-04-18,88000

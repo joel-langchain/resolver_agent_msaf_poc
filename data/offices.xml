@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<offices>
+  <office>
+    <dept_code>ENG</dept_code>
+    <office_name>Innovation Building A</office_name>
+    <city>Boston</city>
+    <country>USA</country>
+  </office>
+  <office>
+    <dept_code>FIN</dept_code>
+    <office_name>Riverside Tower</office_name>
+    <city>Chicago</city>
+    <country>USA</country>
+  </office>
+  <office>
+    <dept_code>HR</dept_code>
+    <office_name>Lakeview Annex</office_name>
+    <city>Chicago</city>
+    <country>USA</country>
+  </office>
+</offices>
