@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from agent_framework import Agent
 from agent_framework.openai import OpenAIChatCompletionClient
+from langgraph.func import entrypoint, task
 
 from config import config
 from resolver_core.tools import (
@@ -83,4 +84,34 @@ def build_placeholder_agent() -> Agent:
             get_variable_value,
             fill_placeholders,
         ],
+    )
+
+
+# --- Agent Server entry point ---
+# Agent Server needs one LangGraph entry point to call. This wraps the
+# Microsoft Agent Framework agent above without changing it, following
+# https://docs.langchain.com/langsmith/deploy-other-frameworks
+
+
+@task
+async def run_resolver(prompt: str) -> str:
+    result = await build_placeholder_agent().run(prompt)
+    return str(result)
+
+
+@entrypoint()
+async def resolver(inputs: dict, previous: list[dict] | None = None):
+    """Input: {"text": "Price of sku P-200 is {product_price}"}."""
+    history = previous or []
+    turns = history + [{"role": "user", "text": inputs["text"]}]
+    # A follow-up answer (e.g. a missing employee id) is sent with the earlier
+    # turns, the job agent.create_session() does in main.py.
+    if history:
+        prompt = "\n".join(f"{t['role']}: {t['text']}" for t in turns)
+    else:
+        prompt = inputs["text"]
+    reply = await run_resolver(prompt)
+    return entrypoint.final(
+        value={"reply": reply},
+        save=turns + [{"role": "assistant", "text": reply}],
     )

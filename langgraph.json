@@ -2,11 +2,11 @@
   "python_version": "3.12",
   "dependencies": ["."],
   "graphs": {
-    "agent": "./agent.py:make_graph",
-    "agent_dev": "./agent.py:make_dev_graph",
-    "agent_staging": "./agent.py:make_staging_graph",
-    "agent_prod": "./agent.py:make_prod_graph",
-    "chat": "./agent.py:make_chat_graph"
+    "agent": "./agent.py:resolver",
+    "agent_dev": "./agent.py:resolver",
+    "agent_staging": "./agent.py:resolver",
+    "agent_prod": "./agent.py:resolver",
+    "chat": "./agent.py:resolver"
   },
   "env": ".env",
   "checkpointer": {
